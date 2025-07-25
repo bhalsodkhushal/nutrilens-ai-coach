@@ -1,0 +1,294 @@
+/* Reset and base styles */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #eaf1fb;
+  color: #1e293b;
+}
+
+#root, body, html {
+  min-height: 100vh;
+}
+
+.header {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(30,41,59,0.06);
+  padding: 1.5rem 0 1rem 0;
+  text-align: center;
+}
+.header .app-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #2563eb;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar styles */
+.sidebar {
+  width: 240px;
+  background: linear-gradient(135deg, #2563eb 70%, #1e293b 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem 1rem 1rem;
+  box-shadow: 2px 0 16px rgba(30,41,59,0.08);
+  position: relative;
+  z-index: 10;
+}
+.sidebar .logo {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 2.5rem;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(30,41,59,0.10);
+}
+.sidebar .menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+.sidebar .menu-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+.sidebar .menu-btn.active,
+.sidebar .menu-btn:hover {
+  background: #fff;
+  color: #2563eb;
+  box-shadow: 0 2px 8px rgba(30,41,59,0.10);
+}
+.sidebar .spacer {
+  flex: 1;
+}
+.sidebar .auth-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+.sidebar .auth-btn {
+  background: #fff;
+  color: #2563eb;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+  box-shadow: 0 2px 8px rgba(30,41,59,0.10);
+}
+.sidebar .auth-btn:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* Main content styles */
+.main-content {
+  flex: 1;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #eaf1fb;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #2563eb;
+}
+
+.preview {
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(30,41,59,0.10);
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  object-fit: cover;
+  margin-bottom: 1.5rem;
+  background: #fff;
+  border: 2px solid #2563eb22;
+}
+
+.btn {
+  background: #2563eb;
+  color: #fff;
+  padding: 0.85rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(30,41,59,0.10);
+  transition: background 0.18s, color 0.18s;
+  margin-bottom: 1rem;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn:hover:not(:disabled) {
+  background: #1e40af;
+}
+
+.textarea {
+  width: 100%;
+  max-width: 420px;
+  padding: 1rem;
+  border: 1.5px solid #2563eb44;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(30,41,59,0.04);
+}
+
+.card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(30,41,59,0.08);
+  width: 100%;
+  max-width: 480px;
+  margin-bottom: 2rem;
+  border: 1.5px solid #2563eb22;
+}
+.card h2 {
+  margin-top: 0;
+  font-size: 1.3rem;
+  color: #2563eb;
+}
+
+.disclaimer {
+  font-size: 0.85rem;
+  color: #6b7280;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.file-upload-label {
+  cursor: pointer;
+}
+.file-upload-btn {
+  display: inline-block;
+  background: #2563eb;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  box-shadow: 0 2px 8px rgba(30,41,59,0.10);
+  transition: background 0.18s, color 0.18s;
+  cursor: pointer;
+}
+.file-upload-btn:hover {
+  background: #1e40af;
+  color: #fff;
+}
+
+.large-disclaimer {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .app-layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    flex-direction: row;
+    width: 100%;
+    height: 70px;
+    padding: 0 1rem;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(30,41,59,0.08);
+  }
+  .sidebar .logo {
+    font-size: 1.3rem;
+    margin-bottom: 0;
+  }
+  .sidebar .menu {
+    flex-direction: row;
+    gap: 0.5rem;
+    width: auto;
+  }
+  .sidebar .auth-btns {
+    flex-direction: row;
+    gap: 0.5rem;
+    width: auto;
+  }
+  .sidebar .menu-btn, .sidebar .auth-btn {
+    font-size: 1rem;
+    padding: 0.6rem 1rem;
+    min-width: 80px;
+    margin-bottom: 0;
+  }
+  .main-content {
+    padding: 1.2rem 0.2rem;
+    min-width: 0;
+  }
+  .card {
+    max-width: 100%;
+    padding: 1rem;
+  }
+  .preview {
+    max-width: 90vw;
+  }
+  .file-upload-btn {
+    font-size: 1rem;
+    padding: 0.7rem 1.1rem;
+  }
+  .large-disclaimer {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    height: 56px;
+    padding: 0 0.5rem;
+  }
+  .sidebar .logo {
+    font-size: 1rem;
+  }
+  .main-content {
+    padding: 0.7rem 0.1rem;
+  }
+  .card {
+    padding: 0.7rem;
+  }
+  .file-upload-btn {
+    font-size: 0.95rem;
+    padding: 0.6rem 0.8rem;
+  }
+  .large-disclaimer {
+    font-size: 0.95rem;
+  }
+}
