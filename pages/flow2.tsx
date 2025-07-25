@@ -28,7 +28,7 @@ export default function Flow2() {
       </Head>
       <div className="main-card step-card">
         <div className="step-content">
-          <img
+          <Image
             src={
               "https://hizoopy.com/wp-content/uploads/2024/12/Diwali-compressed.jpg"
             }

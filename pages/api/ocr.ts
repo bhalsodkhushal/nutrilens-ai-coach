@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { createWorker } from "tesseract.js";
-
+// @ts-expect-error not have type for this
 const client = new vision.ImageAnnotatorClient();
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
