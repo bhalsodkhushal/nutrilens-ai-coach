@@ -16,7 +16,6 @@ npm run dev
 ```
 
 Open http://localhost:3000  
-
 On mobile, allow camera permissions so you can take a picture directly.
 
 ## Notes
