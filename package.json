@@ -10,8 +10,8 @@
   },
   "dependencies": {
     "@google-cloud/vision": "^5.2.0",
-    "next": "14.2.3",
-    "openai": "^4.50.0",
+    "next": "^14.2.0",
+    "openai": "^5.12.2",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "tesseract.js": "^4.0.2"
@@ -19,11 +19,15 @@
   "devDependencies": {
     "@types/node": "^20.12.7",
     "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@typescript-eslint/eslint-plugin": "^7.2.0",
+    "@typescript-eslint/parser": "^7.2.0",
     "autoprefixer": "^10.4.21",
     "eslint": "8.57.1",
-    "eslint-config-next": "15.4.4",
+    "eslint-config-next": "^14.2.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
     "postcss": "^8.5.6",
-    "tailwindcss": "^4.1.11",
+    "tailwindcss": "^3.4.1",
     "typescript": "^5.4.3"
   }
 }

@@ -1,13 +1,11 @@
-// next.config.js
-module.exports = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "hizoopy.com",
-        port: "",
-        pathname: "/**",
-      },
-    ],
+    domains: ["localhost"],
+    unoptimized: true, // For development purposes
   },
+  // Enable static exports if needed
+  // output: 'export',
 };
+
+module.exports = nextConfig;
