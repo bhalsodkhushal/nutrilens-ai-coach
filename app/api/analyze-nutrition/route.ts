@@ -22,9 +22,8 @@ User Profile:
 - Height: ${userData.height}cm
 - Weight: ${userData.weight}kg
 - BMI: ${userData.bmi}
-- Age: ${userData.age}
-- Activity Level: ${userData.activityLevel}
-- Health Goals: ${userData.healthGoals}
+- Goal: ${userData.goal}
+- Unit System: ${userData.unitSystem}
 
 Food Ingredients:
 ${text}

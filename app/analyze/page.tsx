@@ -17,14 +17,21 @@ export default function AnalyzePage() {
   const [loading, setLoading] = useState<"ocr" | "ai" | null>(null);
   const [step, setStep] = useState<number>(1);
   const [analysisResult, setAnalysisResult] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Check if user has completed personalization
   React.useEffect(() => {
-    if (!userData || userData.height === 0 || userData.weight === 0) {
-      router.push("/personalize");
-    }
+    // Wait a bit for context to load
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+      if (!userData || userData.height === 0 || userData.weight === 0) {
+        router.push("/personalize");
+      }
+    }, 100);
+
+    return () => clearTimeout(timer);
   }, [userData, router]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -106,7 +113,13 @@ export default function AnalyzePage() {
         },
         body: JSON.stringify({
           text,
-          userData,
+          userData: {
+            height: userData.height,
+            weight: userData.weight,
+            bmi: userData.bmi,
+            goal: userData.goal,
+            unitSystem: userData.unitSystem,
+          },
         }),
       });
 
@@ -143,6 +156,17 @@ export default function AnalyzePage() {
     }
   };
 
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
   if (!userData || userData.height === 0 || userData.weight === 0) {
     return null; // Will redirect in useEffect
   }
@@ -154,10 +178,11 @@ export default function AnalyzePage() {
         <div className="mb-8">
           <div className="text-center">
             <h1 className="text-4xl font-bold text-gray-900 mb-3">
-              Food Analysis
+              AI Image Text Analysis
             </h1>
             <p className="text-xl text-gray-600">
-              Upload a photo of your meal for personalized health insights
+              Upload a photo of your meal ingredients for personalized health
+              insights
             </p>
           </div>
 

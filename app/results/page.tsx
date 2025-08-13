@@ -67,16 +67,55 @@ export default function ResultsPage() {
   };
 
   const getConfidenceText = (confidence: string) => {
-    switch (confidence) {
-      case "high":
-        return "High Confidence";
-      case "medium":
-        return "Medium Confidence";
-      case "low":
-        return "Low Confidence";
-      default:
-        return "Unknown Confidence";
+    if (confidence === "high") return "High Confidence";
+    if (confidence === "medium") return "Medium Confidence";
+    if (confidence === "low") return "Low Confidence";
+    return "Unknown Confidence";
+  };
+
+  const renderMacroBreakdown = (macroBreakdown: any) => {
+    if (typeof macroBreakdown === "string") {
+      return <p>{macroBreakdown}</p>;
     }
+
+    if (typeof macroBreakdown === "object" && macroBreakdown !== null) {
+      return (
+        <div className="space-y-2">
+          {Object.entries(macroBreakdown as Record<string, string>).map(
+            ([key, value]) => (
+              <div key={key} className="flex justify-between items-center">
+                <span className="capitalize font-medium text-gray-700">
+                  {key}:
+                </span>
+                <span className="font-semibold text-blue-600">{value}</span>
+              </div>
+            )
+          )}
+        </div>
+      );
+    }
+
+    return <p>Macro breakdown not available</p>;
+  };
+
+  const safeRender = (value: any, fallback: string = "Not available") => {
+    if (value === null || value === undefined) {
+      return fallback;
+    }
+
+    if (typeof value === "string") {
+      return value;
+    }
+
+    if (typeof value === "number") {
+      return value.toString();
+    }
+
+    if (typeof value === "object") {
+      return JSON.stringify(value);
+    }
+
+    return String(value);
   };
 
   return (
@@ -129,7 +168,7 @@ export default function ResultsPage() {
             </h3>
             <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-6 border-l-4 border-purple-500">
               <p className="text-gray-800 text-lg leading-relaxed">
-                {currentResult.nutritionalInsights}
+                {safeRender(currentResult.nutritionalInsights)}
               </p>
             </div>
           </div>
@@ -146,7 +185,7 @@ export default function ResultsPage() {
                   Calorie Estimate
                 </h4>
                 <p className="text-2xl font-bold text-blue-600">
-                  {currentResult.calorieEstimate}
+                  {safeRender(currentResult.calorieEstimate)}
                 </p>
               </div>
             )}
@@ -156,9 +195,9 @@ export default function ResultsPage() {
                 <h4 className="text-lg font-semibold text-gray-700 mb-3">
                   Macro Breakdown
                 </h4>
-                <p className="text-lg text-gray-800">
-                  {currentResult.macroBreakdown}
-                </p>
+                <div className="text-lg text-gray-800">
+                  {renderMacroBreakdown(currentResult.macroBreakdown)}
+                </div>
               </div>
             )}
 
@@ -168,13 +207,15 @@ export default function ResultsPage() {
                   Health Score
                 </h4>
                 <div className="text-3xl font-bold text-green-600">
-                  {currentResult.healthScore}/10
+                  {safeRender(currentResult.healthScore)}/10
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
                   <div
                     className="bg-gradient-to-r from-red-500 via-yellow-500 to-green-500 h-2 rounded-full"
                     style={{
-                      width: `${(currentResult.healthScore / 10) * 100}%`,
+                      width: `${
+                        (Number(currentResult.healthScore) / 10) * 100
+                      }%`,
                     }}
                   ></div>
                 </div>

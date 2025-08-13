@@ -18,7 +18,7 @@ export interface AnalysisResult {
   ingredients?: string;
   nutritionalInsights?: string;
   calorieEstimate?: string;
-  macroBreakdown?: string;
+  macroBreakdown?: string | Record<string, string>;
   healthScore?: number;
 }
 

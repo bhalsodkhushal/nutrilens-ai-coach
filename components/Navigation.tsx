@@ -14,7 +14,8 @@ const Navigation: React.FC = () => {
 
   const navigationItems = [
     { path: "/", label: "Home", icon: "🏠" },
-    { path: "/analyze", label: "Analyze", icon: "🔍" },
+    { path: "/analyze", label: "Text Analyze", icon: "🔍" },
+    { path: "/image-analyze", label: "Image Analyze", icon: "📸" },
     { path: "/progress", label: "Progress", icon: "📊" },
   ];
 

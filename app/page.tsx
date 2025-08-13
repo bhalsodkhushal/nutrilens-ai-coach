@@ -35,7 +35,7 @@ export default function HomePage() {
         </div>
 
         {/* Features Grid */}
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
           <div className="bg-white rounded-2xl shadow-xl p-8 text-center hover:shadow-2xl transition-shadow duration-300">
             <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
               <span className="text-2xl">🎯</span>
@@ -51,19 +51,32 @@ export default function HomePage() {
 
           <div className="bg-white rounded-2xl shadow-xl p-8 text-center hover:shadow-2xl transition-shadow duration-300">
             <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full flex items-center justify-center mx-auto mb-6">
-              <span className="text-2xl">🤖</span>
+              <span className="text-2xl">🔍</span>
             </div>
             <h3 className="text-xl font-semibold text-gray-900 mb-4">
-              AI-Powered Analysis
+              Text Analysis
             </h3>
             <p className="text-gray-600 leading-relaxed">
-              Advanced OCR and AI technology to analyze your meals with
-              confidence scoring
+              Upload ingredient lists and get AI-powered nutrition insights with
+              detailed recommendations
             </p>
           </div>
 
           <div className="bg-white rounded-2xl shadow-xl p-8 text-center hover:shadow-2xl transition-shadow duration-300">
             <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-6">
+              <span className="text-2xl">📸</span>
+            </div>
+            <h3 className="text-xl font-semibold text-gray-900 mb-4">
+              Image Analysis
+            </h3>
+            <p className="text-gray-600 leading-relaxed">
+              Take a photo of your meal and let AI identify ingredients for
+              instant nutrition analysis
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-xl p-8 text-center hover:shadow-2xl transition-shadow duration-300">
+            <div className="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-6">
               <span className="text-2xl">📊</span>
             </div>
             <h3 className="text-xl font-semibold text-gray-900 mb-4">
@@ -74,6 +87,49 @@ export default function HomePage() {
             </p>
           </div>
         </div>
+
+        {/* Analysis Options */}
+        {userData && userData.height > 0 && userData.weight > 0 && (
+          <div className="grid md:grid-cols-2 gap-8 mb-16">
+            <div className="bg-white rounded-2xl shadow-xl p-8 text-center hover:shadow-2xl transition-shadow duration-300">
+              <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-3xl">🔍</span>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                Text Analysis
+              </h3>
+              <p className="text-gray-600 mb-6 leading-relaxed">
+                Perfect for when you have ingredient lists or want to analyze
+                specific foods
+              </p>
+              <button
+                onClick={() => router.push("/analyze")}
+                className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-bold py-4 px-8 rounded-xl hover:from-blue-600 hover:to-indigo-600 transform hover:scale-105 transition-all duration-300"
+              >
+                Start Text Analysis
+              </button>
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-xl p-8 text-center hover:shadow-2xl transition-shadow duration-300">
+              <div className="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-3xl">📸</span>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                Image Analysis
+              </h3>
+              <p className="text-gray-600 mb-6 leading-relaxed">
+                Simply take a photo of your meal and get instant AI-powered
+                insights
+              </p>
+              <button
+                onClick={() => router.push("/image-analyze")}
+                className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold py-4 px-8 rounded-xl hover:from-purple-600 hover:to-pink-600 transform hover:scale-105 transition-all duration-300"
+              >
+                Start Image Analysis
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* CTA Section */}
         <div className="text-center">

@@ -5,6 +5,9 @@ A Next.js application that uses AI to analyze food photos and provide personaliz
 ## Features
 
 - **AI-Powered Nutrition Analysis**: Uses OpenAI GPT-3.5-turbo for comprehensive food analysis
+- **Dual Analysis Modes**:
+  - Text-based analysis for ingredient lists
+  - Image-based analysis using OpenAI Vision for instant meal photos
 - **Personalized Recommendations**: Tailored advice based on user profile (BMI, age, activity level, health goals)
 - **OCR Integration**: Extracts text from food images using Tesseract.js
 - **Progress Tracking**: Monitor your nutrition journey over time
@@ -16,6 +19,9 @@ A Next.js application that uses AI to analyze food photos and provide personaliz
 
 - Replaced mock AI analysis with real OpenAI GPT-3.5-turbo integration
 - **Secure Implementation**: OpenAI API calls now use server-side API routes instead of client-side
+- **Dual Analysis Modes**:
+  - **Text Analysis**: Upload ingredient lists for detailed nutrition insights
+  - **Image Analysis**: Take photos of meals for instant AI-powered ingredient identification and analysis
 - Enhanced analysis includes:
   - Verdict: healthy/unhealthy/moderate
   - Confidence level: high/medium/low
@@ -55,29 +61,46 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ## How It Works
 
 1. **User Personalization**: Users set up their health profile (height, weight, age, activity level, goals)
-2. **Photo Upload**: Users upload photos of their meals
-3. **OCR Processing**: Tesseract.js extracts text from the images
-4. **AI Analysis**: Client sends request to `/api/analyze-nutrition` API route, which securely calls OpenAI
-5. **Results Display**: Comprehensive analysis results with recommendations
-6. **Progress Tracking**: Users can track their nutrition journey over time
+2. **Choose Analysis Mode**:
+   - **Text Analysis**: Upload ingredient lists or use OCR to extract text from images
+   - **Image Analysis**: Take a photo of your meal for instant AI analysis
+3. **AI Processing**:
+   - Text mode: Client sends text to `/api/analyze-nutrition` API route
+   - Image mode: Client sends image to `/api/analyze-image` API route using OpenAI Vision
+4. **Results Display**: Comprehensive analysis results with recommendations
+5. **Progress Tracking**: Users can track their nutrition journey over time
 
 ## Technical Stack
 
 - **Frontend**: Next.js 14, React 18, TypeScript
 - **Styling**: Tailwind CSS
-- **AI**: OpenAI GPT-3.5-turbo (via secure API routes)
-- **OCR**: Tesseract.js
+- **AI**: OpenAI GPT-3.5-turbo (text) + GPT-4 Vision (images) via secure API routes
+- **OCR**: Tesseract.js (for text extraction from images)
 - **State Management**: React Context API
 - **Storage**: Local Storage for user data and analysis history
 - **API**: Next.js API routes for secure server-side operations
 
 ## API Integration
 
-The app now uses a secure API route (`/api/analyze-nutrition`) that:
+The app now uses two secure API routes:
 
+### 1. `/api/analyze-nutrition` (Text Analysis)
+
+- Analyzes ingredient text using OpenAI GPT-3.5-turbo
 - Keeps your OpenAI API key secure on the server
-- Handles all OpenAI API calls server-side
-- Provides comprehensive nutrition analysis including:
+- Provides comprehensive nutrition analysis
+
+### 2. `/api/analyze-image` (Image Analysis)
+
+- Analyzes food images using OpenAI GPT-4 Vision
+- Identifies ingredients directly from photos
+- Provides instant nutrition insights without manual text input
+
+Both endpoints:
+
+- Keep your OpenAI API key secure server-side
+- Handle all OpenAI API calls server-side
+- Provide comprehensive nutrition analysis including:
   - Personalized nutrition assessments based on user profiles
   - Detailed recommendations considering health goals
   - Nutritional insights and calorie estimates
@@ -91,12 +114,13 @@ The app now uses a secure API route (`/api/analyze-nutrition`) that:
 ✅ **Input Validation**: Server-side validation of all requests
 ✅ **Error Handling**: Graceful fallbacks if API calls fail
 ✅ **Production Ready**: No client-side API key exposure
+✅ **Image Processing**: Secure image handling with base64 encoding
 
 ## API Endpoints
 
 ### POST `/api/analyze-nutrition`
 
-Analyzes food ingredients using OpenAI and returns nutrition insights.
+Analyzes food ingredients text using OpenAI and returns nutrition insights.
 
 **Request Body:**
 
@@ -114,13 +138,34 @@ Analyzes food ingredients using OpenAI and returns nutrition insights.
 }
 ```
 
-**Response:**
+### POST `/api/analyze-image`
+
+Analyzes food images using OpenAI Vision and returns nutrition insights.
+
+**Request Body:**
+
+```json
+{
+  "image": "base64_encoded_image_string",
+  "userData": {
+    "height": 175,
+    "weight": 70,
+    "bmi": 22.9,
+    "age": 30,
+    "activityLevel": "moderate",
+    "healthGoals": "weight maintenance"
+  }
+}
+```
+
+**Response (both endpoints):**
 
 ```json
 {
   "verdict": "healthy",
   "confidence": "high",
   "recommendation": "Personalized nutrition advice...",
+  "ingredients": "Identified food items...",
   "nutritionalInsights": "Nutritional benefits...",
   "calorieEstimate": "300-400 calories",
   "macroBreakdown": "Protein: 25g, Carbs: 45g, Fat: 12g",

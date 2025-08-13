@@ -147,17 +147,6 @@ export default function ProgressPage() {
                   />
                 </svg>
               </div>
-              <div className="ml-3">
-                <h3 className="text-sm font-medium text-yellow-800">
-                  Duplicate entries detected
-                </h3>
-                <div className="mt-2 text-sm text-yellow-700">
-                  <p>
-                    We found duplicate entries in your analysis history. Click
-                    "Clean Up Duplicates" below to remove them.
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
         )}
@@ -346,23 +335,6 @@ export default function ProgressPage() {
             >
               Clear History
             </button>
-
-            <div className="text-center">
-              <button
-                onClick={() => {
-                  if (
-                    window.confirm(
-                      "This will remove any duplicate entries from your analysis history. Continue?"
-                    )
-                  ) {
-                    removeDuplicates();
-                  }
-                }}
-                className="text-blue-600 hover:text-blue-800 text-lg underline font-medium"
-              >
-                Clean Up Duplicates
-              </button>
-            </div>
           </div>
         )}
       </div>
