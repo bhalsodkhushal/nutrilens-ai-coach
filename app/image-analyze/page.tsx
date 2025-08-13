@@ -183,38 +183,38 @@ export default function ImageAnalyzePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 px-4 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 px-4 py-6 sm:py-8">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-6 sm:mb-8">
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-3">
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
               AI Image Analysis
             </h1>
-            <p className="text-xl text-gray-600">
+            <p className="text-lg sm:text-xl text-gray-600 px-4">
               Upload a photo of your meal for instant AI-powered nutrition
               insights
             </p>
           </div>
 
           {/* User Info Card */}
-          <div className="mt-8 bg-white rounded-2xl p-6 shadow-xl max-w-md mx-auto">
-            <div className="flex justify-between items-center text-lg">
+          <div className="mt-6 sm:mt-8 bg-white rounded-2xl p-4 sm:p-6 shadow-xl max-w-md mx-auto">
+            <div className="flex justify-between items-center text-base sm:text-lg">
               <div className="text-center flex-1">
-                <p className="text-gray-600 text-sm">BMI</p>
-                <p className="font-bold text-blue-600 text-2xl">
+                <p className="text-gray-600 text-xs sm:text-sm">BMI</p>
+                <p className="font-bold text-blue-600 text-xl sm:text-2xl">
                   {userData.bmi.toFixed(1)}
                 </p>
               </div>
               <div className="text-center flex-1 border-l border-r border-gray-200">
-                <p className="text-gray-600 text-sm">Goal</p>
-                <p className="font-bold text-green-600 text-lg capitalize">
+                <p className="text-gray-600 text-xs sm:text-sm">Goal</p>
+                <p className="font-bold text-green-600 text-base sm:text-lg capitalize">
                   {userData.goal}
                 </p>
               </div>
               <div className="text-center flex-1">
-                <p className="text-gray-600 text-sm">Weight</p>
-                <p className="font-bold text-purple-600 text-2xl">
+                <p className="text-gray-600 text-xs sm:text-sm">Weight</p>
+                <p className="font-bold text-purple-600 text-xl sm:text-2xl">
                   {userData.weight}kg
                 </p>
               </div>
@@ -224,12 +224,12 @@ export default function ImageAnalyzePage() {
 
         {/* Step 1: Upload Image */}
         {step === 1 && (
-          <div className="bg-white rounded-3xl shadow-2xl p-12 text-center">
-            <div className="text-6xl mb-6">📸</div>
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+          <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 md:p-12 text-center">
+            <div className="text-5xl sm:text-6xl mb-4 sm:mb-6">📸</div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">
               Upload Your Meal Photo
             </h2>
-            <p className="text-xl text-gray-600 mb-8">
+            <p className="text-lg sm:text-xl text-gray-600 mb-6 sm:mb-8 px-4">
               Take a clear photo of your meal and our AI will analyze it
               instantly
             </p>
@@ -244,13 +244,13 @@ export default function ImageAnalyzePage() {
               />
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold py-6 px-12 rounded-2xl text-xl shadow-xl hover:from-green-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300"
+                className="w-full sm:w-auto bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold py-4 sm:py-6 px-8 sm:px-12 rounded-2xl text-lg sm:text-xl shadow-xl hover:from-green-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300"
               >
                 Choose Image
               </button>
             </div>
 
-            <div className="mt-8 text-sm text-gray-500">
+            <div className="mt-6 sm:mt-8 text-xs sm:text-sm text-gray-500">
               <p>Supported formats: JPG, PNG, WebP</p>
             </div>
           </div>
@@ -258,17 +258,17 @@ export default function ImageAnalyzePage() {
 
         {/* Step 2: Image Preview & Analysis */}
         {step === 2 && (
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             {/* Image Preview */}
-            <div className="bg-white rounded-3xl shadow-2xl p-8">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">
+            <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8">
+              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6 text-center">
                 Image Preview
               </h3>
               <div className="flex justify-center">
                 <img
                   src={preview}
                   alt="Meal preview"
-                  className="max-w-full h-96 object-cover rounded-2xl shadow-lg"
+                  className="max-w-full h-64 sm:h-80 md:h-96 object-cover rounded-2xl shadow-lg"
                 />
               </div>
             </div>
@@ -278,11 +278,11 @@ export default function ImageAnalyzePage() {
               <button
                 onClick={handleAnalyze}
                 disabled={loading === "ai"}
-                className="bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold py-6 px-12 rounded-2xl text-xl shadow-xl hover:from-green-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full sm:w-auto bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold py-4 sm:py-6 px-8 sm:px-12 rounded-2xl text-lg sm:text-xl shadow-xl hover:from-green-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading === "ai" ? (
-                  <div className="flex items-center space-x-3">
-                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-white"></div>
+                  <div className="flex items-center justify-center space-x-3">
+                    <div className="animate-spin rounded-full h-5 w-5 sm:h-6 sm:w-6 border-b-2 border-white"></div>
                     <span>Analyzing with AI...</span>
                   </div>
                 ) : (
@@ -295,7 +295,7 @@ export default function ImageAnalyzePage() {
             <div className="text-center">
               <button
                 onClick={resetAnalysis}
-                className="text-gray-600 hover:text-gray-800 font-medium text-lg"
+                className="text-gray-600 hover:text-gray-800 font-medium text-base sm:text-lg"
               >
                 ← Choose Different Image
               </button>
@@ -305,15 +305,15 @@ export default function ImageAnalyzePage() {
 
         {/* Step 3: Results */}
         {step === 3 && analysisResult && (
-          <div className="bg-white rounded-3xl shadow-2xl p-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">
+          <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8">
+            <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4 sm:mb-6 text-center">
               Analysis Complete!
             </h3>
             <div className="text-center">
-              <p className="text-lg text-gray-600 mb-6">
+              <p className="text-base sm:text-lg text-gray-600 mb-4 sm:mb-6">
                 Redirecting to results page...
               </p>
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto"></div>
+              <div className="animate-spin rounded-full h-6 w-6 sm:h-8 sm:w-8 border-b-2 border-blue-500 mx-auto"></div>
             </div>
           </div>
         )}

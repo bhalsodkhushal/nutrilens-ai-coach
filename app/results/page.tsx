@@ -119,32 +119,32 @@ export default function ResultsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 px-4 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 px-4 py-6 sm:py-8">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-6 sm:mb-8">
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-3">
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
               Analysis Results
             </h1>
-            <p className="text-xl text-gray-600">
+            <p className="text-lg sm:text-xl text-gray-600 px-4">
               Here's what our AI Health Coach found
             </p>
           </div>
         </div>
 
         {/* Verdict Card */}
-        <div className="bg-white rounded-3xl shadow-2xl p-12 mb-8 text-center">
+        <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 md:p-12 mb-6 sm:mb-8 text-center">
           <div
-            className={`w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-r ${getVerdictColor(
+            className={`w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 mx-auto mb-4 sm:mb-6 rounded-full bg-gradient-to-r ${getVerdictColor(
               currentResult.verdict
-            )} flex items-center justify-center text-5xl shadow-lg`}
+            )} flex items-center justify-center text-3xl sm:text-4xl md:text-5xl shadow-lg`}
           >
             {getVerdictIcon(currentResult.verdict)}
           </div>
 
           <h2
-            className={`text-3xl font-bold mb-4 ${
+            className={`text-2xl sm:text-3xl font-bold mb-3 sm:mb-4 ${
               currentResult.verdict === "healthy"
                 ? "text-green-600"
                 : currentResult.verdict === "unhealthy"
@@ -155,19 +155,19 @@ export default function ResultsPage() {
             {getVerdictText(currentResult.verdict)}
           </h2>
 
-          <p className="text-xl text-gray-600 mb-6">
+          <p className="text-lg sm:text-xl text-gray-600 mb-4 sm:mb-6 px-4">
             {getVerdictDescription(currentResult.verdict)}
           </p>
         </div>
 
         {/* Additional Nutritional Information */}
         {currentResult.nutritionalInsights && (
-          <div className="bg-white rounded-2xl p-8 shadow-xl mb-8">
-            <h3 className="text-2xl font-semibold text-gray-900 mb-6">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl mb-6 sm:mb-8">
+            <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-4 sm:mb-6">
               Nutritional Insights
             </h3>
-            <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-6 border-l-4 border-purple-500">
-              <p className="text-gray-800 text-lg leading-relaxed">
+            <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-4 sm:p-6 border-l-4 border-purple-500">
+              <p className="text-gray-800 text-base sm:text-lg leading-relaxed">
                 {safeRender(currentResult.nutritionalInsights)}
               </p>
             </div>
@@ -178,35 +178,35 @@ export default function ResultsPage() {
         {(currentResult.calorieEstimate ||
           currentResult.macroBreakdown ||
           currentResult.healthScore) && (
-          <div className="grid md:grid-cols-3 gap-6 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
             {currentResult.calorieEstimate && (
-              <div className="bg-white rounded-2xl p-6 shadow-xl text-center">
-                <h4 className="text-lg font-semibold text-gray-700 mb-3">
+              <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-xl text-center">
+                <h4 className="text-base sm:text-lg font-semibold text-gray-700 mb-2 sm:mb-3">
                   Calorie Estimate
                 </h4>
-                <p className="text-2xl font-bold text-blue-600">
+                <p className="text-xl sm:text-2xl font-bold text-blue-600">
                   {safeRender(currentResult.calorieEstimate)}
                 </p>
               </div>
             )}
 
             {currentResult.macroBreakdown && (
-              <div className="bg-white rounded-2xl p-6 shadow-xl text-center">
-                <h4 className="text-lg font-semibold text-gray-700 mb-3">
+              <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-xl text-center">
+                <h4 className="text-base sm:text-lg font-semibold text-gray-700 mb-2 sm:mb-3">
                   Macro Breakdown
                 </h4>
-                <div className="text-lg text-gray-800">
+                <div className="text-sm sm:text-lg text-gray-800">
                   {renderMacroBreakdown(currentResult.macroBreakdown)}
                 </div>
               </div>
             )}
 
             {currentResult.healthScore && (
-              <div className="bg-white rounded-2xl p-6 shadow-xl text-center">
-                <h4 className="text-lg font-semibold text-gray-700 mb-3">
+              <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-xl text-center">
+                <h4 className="text-base sm:text-lg font-semibold text-gray-700 mb-2 sm:mb-3">
                   Health Score
                 </h4>
-                <div className="text-3xl font-bold text-green-600">
+                <div className="text-2xl sm:text-3xl font-bold text-green-600 mb-2">
                   {safeRender(currentResult.healthScore)}/10
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
@@ -225,20 +225,20 @@ export default function ResultsPage() {
         )}
 
         {/* Results Grid */}
-        <div className="grid md:grid-cols-2 gap-8 mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
           {/* Confidence Score */}
-          <div className="bg-white rounded-2xl p-8 shadow-xl">
-            <h3 className="text-2xl font-semibold text-gray-900 mb-6">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl">
+            <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-4 sm:mb-6">
               Confidence Level
             </h3>
             <div
-              className={`inline-block px-6 py-3 rounded-full text-lg font-semibold ${getConfidenceColor(
+              className={`inline-block px-4 sm:px-6 py-2 sm:py-3 rounded-full text-base sm:text-lg font-semibold ${getConfidenceColor(
                 currentResult.confidence
               )}`}
             >
               {getConfidenceText(currentResult.confidence)}
             </div>
-            <p className="text-gray-600 mt-4 text-lg">
+            <p className="text-gray-600 mt-3 sm:mt-4 text-base sm:text-lg">
               {currentResult.confidence === "high" &&
                 "Our AI is very confident in this assessment."}
               {currentResult.confidence === "medium" &&
@@ -250,20 +250,24 @@ export default function ResultsPage() {
 
           {/* User Context */}
           {userData && (
-            <div className="bg-white rounded-2xl p-8 shadow-xl">
-              <h3 className="text-2xl font-semibold text-gray-900 mb-6">
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl">
+              <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-4 sm:mb-6">
                 Based on Your Profile
               </h3>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center p-4 bg-gray-50 rounded-xl">
-                  <span className="text-gray-600 text-lg">BMI:</span>
-                  <span className="text-2xl font-bold text-blue-600">
+              <div className="space-y-3 sm:space-y-4">
+                <div className="flex justify-between items-center p-3 sm:p-4 bg-gray-50 rounded-xl">
+                  <span className="text-gray-600 text-base sm:text-lg">
+                    BMI:
+                  </span>
+                  <span className="text-xl sm:text-2xl font-bold text-blue-600">
                     {userData.bmi.toFixed(1)}
                   </span>
                 </div>
-                <div className="flex justify-between items-center p-4 bg-gray-50 rounded-xl">
-                  <span className="text-gray-600 text-lg">Goal:</span>
-                  <span className="text-xl font-semibold text-green-600 capitalize">
+                <div className="flex justify-between items-center p-3 sm:p-4 bg-gray-50 rounded-xl">
+                  <span className="text-gray-600 text-base sm:text-lg">
+                    Goal:
+                  </span>
+                  <span className="text-lg sm:text-xl font-semibold text-green-600 capitalize">
                     {userData.goal}
                   </span>
                 </div>
@@ -273,29 +277,29 @@ export default function ResultsPage() {
         </div>
 
         {/* Recommendation */}
-        <div className="bg-white rounded-2xl p-8 shadow-xl mb-8">
-          <h3 className="text-2xl font-semibold text-gray-900 mb-6">
+        <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl mb-6 sm:mb-8">
+          <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-4 sm:mb-6">
             Personalized Recommendation
           </h3>
-          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border-l-4 border-blue-500">
-            <p className="text-gray-800 text-lg leading-relaxed">
+          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 sm:p-6 border-l-4 border-blue-500">
+            <p className="text-gray-800 text-base sm:text-lg leading-relaxed">
               {currentResult.recommendation}
             </p>
           </div>
         </div>
 
         {/* Action Buttons */}
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6 sm:mb-8">
           <button
             onClick={() => router.push("/analyze")}
-            className="bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold py-6 px-8 rounded-2xl text-xl shadow-xl hover:from-green-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300"
+            className="w-full bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold py-4 sm:py-6 px-6 sm:px-8 rounded-2xl text-lg sm:text-xl shadow-xl hover:from-green-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300"
           >
             Try Another Image
           </button>
 
           <button
             onClick={() => router.push("/progress")}
-            className="bg-white text-gray-700 font-bold py-6 px-8 rounded-2xl border-2 border-gray-300 hover:border-gray-400 hover:bg-gray-50 transition-all duration-200 text-xl shadow-xl"
+            className="w-full bg-white text-gray-700 font-bold py-4 sm:py-6 px-6 sm:px-8 rounded-2xl border-2 border-gray-300 hover:border-gray-400 hover:bg-gray-50 transition-all duration-200 text-lg sm:text-xl shadow-xl"
           >
             View Progress History
           </button>

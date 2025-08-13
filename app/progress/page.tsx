@@ -116,15 +116,15 @@ export default function ProgressPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 px-4 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 px-4 py-6 sm:py-8">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-6 sm:mb-8">
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-3">
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
               Progress Tracker
             </h1>
-            <p className="text-xl text-gray-600">
+            <p className="text-lg sm:text-xl text-gray-600 px-4">
               Monitor your nutrition journey and build healthy habits
             </p>
           </div>
@@ -132,7 +132,7 @@ export default function ProgressPage() {
 
         {/* Duplicate Warning */}
         {hasDuplicates && (
-          <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-6 mb-8">
+          <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 sm:p-6 mb-6 sm:mb-8">
             <div className="flex items-center">
               <div className="flex-shrink-0">
                 <svg
@@ -147,50 +147,59 @@ export default function ProgressPage() {
                   />
                 </svg>
               </div>
+              <div className="ml-3">
+                <h3 className="text-sm font-medium text-yellow-800">
+                  Duplicate entries detected
+                </h3>
+                <div className="mt-2 text-sm text-yellow-700">
+                  <p>
+                    We found duplicate entries in your analysis history. Click
+                    "Clean Up Duplicates" below to remove them.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         )}
 
         {/* Stats Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white rounded-2xl p-8 shadow-xl text-center hover:shadow-2xl transition-shadow duration-300">
-            <div className="text-4xl font-bold text-blue-600 mb-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl text-center hover:shadow-2xl transition-shadow duration-300">
+            <div className="text-3xl sm:text-4xl font-bold text-blue-600 mb-2 sm:mb-3">
               {totalAnalyses}
             </div>
-            <div className="text-lg text-gray-600">Total Analyses</div>
+            <div className="text-base sm:text-lg text-gray-600">
+              Total Analyses
+            </div>
           </div>
-          <div className="bg-white rounded-2xl p-8 shadow-xl text-center hover:shadow-2xl transition-shadow duration-300">
-            <div className="text-4xl font-bold text-green-600 mb-3">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl text-center hover:shadow-2xl transition-shadow duration-300">
+            <div className="text-3xl sm:text-4xl font-bold text-green-600 mb-2 sm:mb-3">
               {healthyCount}
             </div>
-            <div className="text-lg text-gray-600">Healthy Choices</div>
-          </div>
-          <div className="bg-white rounded-2xl p-8 shadow-xl text-center hover:shadow-2xl transition-shadow duration-300">
-            <div className="text-4xl font-bold text-red-600 mb-3">
-              {unhealthyCount}
+            <div className="text-base sm:text-lg text-gray-600">
+              Healthy Choices
             </div>
-            <div className="text-lg text-gray-600">Needs Improvement</div>
+          </div>
+          <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl text-center hover:shadow-2xl transition-shadow duration-300">
+            <div className="text-3xl sm:text-4xl font-bold text-purple-600 mb-2 sm:mb-3">
+              {moderateCount}
+            </div>
+            <div className="text-base sm:text-lg text-gray-600">
+              Moderate Choices
+            </div>
           </div>
         </div>
 
-        {/* Progress Bar */}
-        {totalAnalyses > 0 && (
-          <div className="bg-white rounded-2xl p-8 shadow-xl mb-8">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-2xl font-semibold text-gray-900">
-                Healthy Choice Rate
-              </h3>
-              <span className="text-3xl font-bold text-green-600">
-                {healthyPercentage}%
-              </span>
+        {/* Progress Summary */}
+        <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl mb-6 sm:mb-8">
+          <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-4 sm:mb-6">
+            Progress Summary
+          </h3>
+          <div className="text-center">
+            <div className="text-3xl sm:text-4xl font-bold text-blue-600 mb-2 sm:mb-4">
+              {healthyPercentage}%
             </div>
-            <div className="w-full bg-gray-200 rounded-full h-4 mb-4">
-              <div
-                className="bg-gradient-to-r from-green-500 to-emerald-500 h-4 rounded-full transition-all duration-500"
-                style={{ width: `${healthyPercentage}%` }}
-              ></div>
-            </div>
-            <p className="text-lg text-gray-600">
+            <p className="text-base sm:text-lg text-gray-600">
               {healthyPercentage >= 80
                 ? "Excellent! You're making great choices!"
                 : healthyPercentage >= 60
@@ -200,11 +209,11 @@ export default function ProgressPage() {
                 : "Every healthy choice counts! Keep going!"}
             </p>
           </div>
-        )}
+        </div>
 
         {/* Filter Tabs */}
-        <div className="bg-white rounded-2xl p-6 shadow-xl mb-8">
-          <div className="flex space-x-3">
+        <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-xl mb-6 sm:mb-8">
+          <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-3">
             {[
               { value: "all", label: "All", count: totalAnalyses },
               { value: "healthy", label: "Healthy", count: healthyCount },
@@ -214,7 +223,7 @@ export default function ProgressPage() {
               <button
                 key={tab.value}
                 onClick={() => setFilter(tab.value as any)}
-                className={`flex-1 py-4 px-6 rounded-xl text-lg font-medium transition-all duration-200 ${
+                className={`flex-1 py-3 sm:py-4 px-4 sm:px-6 rounded-xl text-base sm:text-lg font-medium transition-all duration-200 ${
                   filter === tab.value
                     ? "bg-blue-600 text-white shadow-lg"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
@@ -227,14 +236,14 @@ export default function ProgressPage() {
         </div>
 
         {/* Analysis History */}
-        <div className="space-y-6 mb-8">
+        <div className="space-y-4 sm:space-y-6 mb-6 sm:mb-8">
           {filteredHistory.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 shadow-xl text-center">
-              <div className="text-6xl mb-6">📸</div>
-              <h3 className="text-2xl font-semibold text-gray-900 mb-4">
+            <div className="bg-white rounded-2xl p-8 sm:p-12 shadow-xl text-center">
+              <div className="text-5xl sm:text-6xl mb-4 sm:mb-6">📸</div>
+              <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-3 sm:mb-4">
                 No analyses yet
               </h3>
-              <p className="text-xl text-gray-600 mb-8">
+              <p className="text-lg sm:text-xl text-gray-600 mb-6 sm:mb-8 px-4">
                 Start by analyzing your first meal to track your progress!
               </p>
             </div>
@@ -242,31 +251,31 @@ export default function ProgressPage() {
             filteredHistory.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-shadow duration-300"
+                className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl hover:shadow-2xl transition-shadow duration-300"
               >
-                <div className="flex items-start space-x-6">
+                <div className="flex flex-col sm:flex-row sm:items-start space-y-4 sm:space-y-0 sm:space-x-6">
                   {/* Image */}
-                  <div className="flex-shrink-0">
+                  <div className="flex-shrink-0 mx-auto sm:mx-0">
                     <img
                       src={item.imageUrl}
                       alt="Meal"
-                      className="w-20 h-20 object-cover rounded-xl shadow-lg"
+                      className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-xl shadow-lg"
                     />
                   </div>
 
                   {/* Content */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center space-x-3">
+                  <div className="flex-1 min-w-0 text-center sm:text-left">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3 sm:mb-4 space-y-2 sm:space-y-0">
+                      <div className="flex items-center justify-center sm:justify-start space-x-2 sm:space-x-3">
                         <span
-                          className={`text-2xl ${getVerdictColor(
+                          className={`text-2xl sm:text-3xl ${getVerdictColor(
                             item.verdict
                           )}`}
                         >
                           {getVerdictIcon(item.verdict)}
                         </span>
                         <span
-                          className={`text-xl font-semibold capitalize ${getVerdictColor(
+                          className={`text-lg sm:text-xl font-semibold capitalize ${getVerdictColor(
                             item.verdict
                           )}`}
                         >
@@ -274,7 +283,7 @@ export default function ProgressPage() {
                         </span>
                       </div>
                       <span
-                        className={`px-4 py-2 rounded-full text-sm font-semibold ${getConfidenceColor(
+                        className={`inline-block px-3 sm:px-4 py-1 sm:py-2 rounded-full text-xs sm:text-sm font-semibold ${getConfidenceColor(
                           item.confidence
                         )}`}
                       >
@@ -282,16 +291,18 @@ export default function ProgressPage() {
                       </span>
                     </div>
 
-                    <p className="text-gray-800 text-lg mb-4 line-clamp-2">
+                    <p className="text-gray-800 text-base sm:text-lg mb-3 sm:mb-4 line-clamp-2">
                       {item.recommendation}
                     </p>
 
-                    <div className="flex items-center justify-between text-sm text-gray-500">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs sm:text-sm text-gray-500 space-y-2 sm:space-y-0">
                       <span className="font-medium">
                         {formatDate(item.timestamp)}
                       </span>
                       {item.ingredients && (
-                        <span className="text-blue-600 font-medium cursor-pointer hover:text-blue-800"></span>
+                        <span className="text-blue-600 font-medium cursor-pointer hover:text-blue-800">
+                          View Ingredients
+                        </span>
                       )}
                     </div>
                   </div>

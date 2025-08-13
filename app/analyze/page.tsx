@@ -172,33 +172,32 @@ export default function AnalyzePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 px-4 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 px-4 py-6 sm:py-8">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-6 sm:mb-8">
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-3">
-              AI Image Text Analysis
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
+              Food Analysis
             </h1>
-            <p className="text-xl text-gray-600">
-              Upload a photo of your meal ingredients for personalized health
-              insights
+            <p className="text-lg sm:text-xl text-gray-600 px-4">
+              Upload a photo of your meal for personalized health insights
             </p>
           </div>
 
           {/* User Info Card */}
-          <div className="mt-8 bg-white rounded-2xl p-6 shadow-xl max-w-md mx-auto">
-            <div className="flex justify-between items-center text-lg">
+          <div className="mt-6 sm:mt-8 bg-white rounded-2xl p-4 sm:p-6 shadow-xl max-w-md mx-auto">
+            <div className="flex justify-between items-center text-base sm:text-lg">
               <div className="text-center flex-1">
-                <p className="text-gray-600 text-sm">BMI</p>
-                <p className="font-bold text-blue-600 text-2xl">
+                <p className="text-gray-600 text-xs sm:text-sm">BMI</p>
+                <p className="font-bold text-blue-600 text-xl sm:text-2xl">
                   {userData.bmi.toFixed(1)}
                 </p>
               </div>
-              <div className="w-px h-12 bg-gray-300"></div>
+              <div className="w-px h-8 sm:h-12 bg-gray-300"></div>
               <div className="text-center flex-1">
-                <p className="text-gray-600 text-sm">Goal</p>
-                <p className="font-bold text-green-600 text-lg capitalize">
+                <p className="text-gray-600 text-xs sm:text-sm">Goal</p>
+                <p className="font-bold text-green-600 text-base sm:text-lg capitalize">
                   {userData.goal}
                 </p>
               </div>
@@ -207,14 +206,14 @@ export default function AnalyzePage() {
         </div>
 
         {/* Analysis Steps */}
-        <div className="space-y-8">
+        <div className="space-y-6 sm:space-y-8">
           {/* Step 1: Upload */}
-          <div className="bg-white rounded-2xl p-8 shadow-xl">
-            <div className="flex items-center mb-6">
-              <div className="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mr-4">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl">
+            <div className="flex items-center mb-4 sm:mb-6">
+              <div className="w-6 h-6 sm:w-8 sm:h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mr-3 sm:mr-4 text-sm sm:text-base">
                 1
               </div>
-              <h3 className="text-2xl font-semibold text-gray-900">
+              <h3 className="text-xl sm:text-2xl font-semibold text-gray-900">
                 Upload Image
               </h3>
             </div>
@@ -224,103 +223,111 @@ export default function AnalyzePage() {
                 ref={fileInputRef}
                 type="file"
                 accept="image/*"
-                capture="environment"
                 onChange={handleFileChange}
                 className="hidden"
               />
-              <div className="border-2 border-dashed border-gray-300 rounded-2xl p-12 text-center cursor-pointer hover:border-blue-400 transition-all duration-300 hover:bg-blue-50">
-                <svg
-                  className="mx-auto h-16 w-16 text-gray-400 mb-6"
-                  stroke="currentColor"
-                  fill="none"
-                  viewBox="0 0 48 48"
-                >
-                  <path
-                    d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <p className="text-xl text-gray-600 mb-2">
-                  Click to upload or take a photo
+              <div className="border-2 border-dashed border-gray-300 rounded-xl p-6 sm:p-8 text-center hover:border-blue-400 transition-colors cursor-pointer">
+                <div className="text-4xl sm:text-5xl mb-4">📸</div>
+                <p className="text-lg sm:text-xl font-medium text-gray-700 mb-2">
+                  Click to upload or drag and drop
                 </p>
-                <p className="text-gray-500">Supports JPG, PNG, GIF</p>
+                <p className="text-sm sm:text-base text-gray-500">
+                  PNG, JPG, WebP up to 10MB
+                </p>
               </div>
             </label>
           </div>
 
-          {/* Step 2: Preview & OCR */}
-          {preview && (
-            <div className="bg-white rounded-2xl p-8 shadow-xl">
-              <div className="flex items-center mb-6">
-                <div className="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold mr-4">
+          {/* Step 2: OCR Processing */}
+          {step >= 2 && (
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl">
+              <div className="flex items-center mb-4 sm:mb-6">
+                <div className="w-6 h-6 sm:w-8 sm:h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold mr-3 sm:mr-4 text-sm sm:text-base">
                   2
                 </div>
-                <h3 className="text-2xl font-semibold text-gray-900">
+                <h3 className="text-xl sm:text-2xl font-semibold text-gray-900">
                   Extract Text
                 </h3>
               </div>
-              <div className="text-center mb-6">
-                <img
-                  src={preview}
-                  alt="Preview"
-                  className="w-64 h-64 object-cover rounded-2xl mx-auto shadow-lg"
-                />
-              </div>
+              {preview && (
+                <div className="mb-4 sm:mb-6">
+                  <img
+                    src={preview}
+                    alt="Preview"
+                    className="max-w-full h-48 sm:h-64 object-cover rounded-xl shadow-lg"
+                  />
+                </div>
+              )}
               <button
                 onClick={handleOCR}
                 disabled={loading === "ocr"}
-                className="w-full bg-blue-600 text-white font-semibold py-4 px-8 rounded-xl text-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+                className="w-full sm:w-auto bg-gradient-to-r from-green-500 to-blue-500 text-white font-bold py-3 sm:py-4 px-6 sm:px-8 rounded-xl hover:from-green-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading === "ocr"
-                  ? "Extracting text..."
-                  : "Extract Text from Image"}
+                {loading === "ocr" ? (
+                  <div className="flex items-center justify-center space-x-2 sm:space-x-3">
+                    <div className="animate-spin rounded-full h-4 w-4 sm:h-5 sm:w-5 border-b-2 border-white"></div>
+                    <span>Processing...</span>
+                  </div>
+                ) : (
+                  "Extract Ingredients"
+                )}
               </button>
             </div>
           )}
 
           {/* Step 3: Ingredients & Analysis */}
-          {ingredients && (
-            <div className="bg-white rounded-2xl p-8 shadow-xl">
-              <div className="flex items-center mb-6">
-                <div className="w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold mr-4">
+          {step >= 3 && (
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl">
+              <div className="flex items-center mb-4 sm:mb-6">
+                <div className="w-6 h-6 sm:w-8 sm:h-8 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold mr-3 sm:mr-4 text-sm sm:text-base">
                   3
                 </div>
-                <h3 className="text-2xl font-semibold text-gray-900">
+                <h3 className="text-xl sm:text-2xl font-semibold text-gray-900">
                   Analyze Ingredients
                 </h3>
               </div>
-              <div className="bg-gray-50 rounded-xl p-6 mb-6">
-                <p className="text-sm text-gray-600 mb-3 font-medium">
-                  Extracted text:
-                </p>
-                <p className="text-gray-800 text-base leading-relaxed">
-                  {ingredients}
-                </p>
-              </div>
+              {ingredients && (
+                <div className="mb-4 sm:mb-6">
+                  <label className="block text-sm sm:text-base font-medium text-gray-700 mb-2">
+                    Extracted Ingredients:
+                  </label>
+                  <textarea
+                    value={ingredients}
+                    onChange={(e) => setIngredients(e.target.value)}
+                    className="w-full h-24 sm:h-32 p-3 sm:p-4 border border-gray-300 rounded-xl resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="Ingredients will appear here..."
+                  />
+                </div>
+              )}
               <button
                 onClick={handleAnalyze}
-                disabled={loading === "ai"}
-                className="w-full bg-gradient-to-r from-green-500 to-blue-500 text-white font-semibold py-4 px-8 rounded-xl text-lg hover:from-green-600 hover:to-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+                disabled={loading === "ai" || !ingredients}
+                className="w-full sm:w-auto bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold py-3 sm:py-4 px-6 sm:px-8 rounded-xl hover:from-purple-600 hover:to-pink-600 transform hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading === "ai" ? "Analyzing..." : "Analyze Health Impact"}
-              </button>
-            </div>
-          )}
-
-          {/* Reset Button */}
-          {preview && (
-            <div className="text-center">
-              <button
-                onClick={resetAnalysis}
-                className="text-gray-600 hover:text-gray-800 py-3 px-8 rounded-xl border-2 border-gray-300 hover:border-gray-400 transition-all duration-200 font-medium"
-              >
-                Start Over
+                {loading === "ai" ? (
+                  <div className="flex items-center justify-center space-x-2 sm:space-x-3">
+                    <div className="animate-spin rounded-full h-4 w-4 sm:h-5 sm:w-5 border-b-2 border-white"></div>
+                    <span>Analyzing...</span>
+                  </div>
+                ) : (
+                  "Analyze Health Impact"
+                )}
               </button>
             </div>
           )}
         </div>
+
+        {/* Reset Button */}
+        {step > 1 && (
+          <div className="text-center mt-6 sm:mt-8">
+            <button
+              onClick={resetAnalysis}
+              className="text-gray-600 hover:text-gray-800 font-medium text-base sm:text-lg underline"
+            >
+              Start Over
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

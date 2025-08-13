@@ -75,24 +75,24 @@ export default function PersonalizePage() {
   const bmiInfo = bmi > 0 ? getBMICategory(bmi) : null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 px-4 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 px-4 py-6 sm:py-8">
       <div className="max-w-2xl mx-auto">
         {/* Header with Back Button */}
-        <div className="mb-8">
+        <div className="mb-6 sm:mb-8">
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-3">
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
               Personalize Your Experience
             </h1>
-            <p className="text-xl text-gray-600">
+            <p className="text-lg sm:text-xl text-gray-600 px-4">
               Help us provide better recommendations for your health goals
             </p>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
           {/* Unit System Toggle */}
-          <div className="bg-white rounded-2xl p-8 shadow-xl">
-            <label className="block text-lg font-semibold text-gray-900 mb-4">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl">
+            <label className="block text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">
               Unit System
             </label>
             <div className="flex bg-gray-100 rounded-xl p-1">
